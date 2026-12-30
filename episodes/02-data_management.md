@@ -157,7 +157,13 @@ indicate that data is "Not Available" [[white2013](https://ojs.library.queensu.c
 open, non-proprietary formats that ensure machine readability across
 time and computing setups [[UIllinois](https://www.library.illinois.edu/rds/file-formats/)]. Good options include CSV for
 tabular data, JSON, YAML, or XML for non-tabular data such as
-graphs, and HDF5 for certain kinds of structured data.
+graphs, and HDF5 for certain kinds of structured data. For raw or
+archival scientific images, avoid lossy compression formats such as
+standard JPEG, which discard pixel information and introduce artifacts
+that can distort quantitative analysis [[ASBMB](https://www.asbmb.org/asbmb-today/science/050117/combating-compression)].
+Instead, prefer lossless open formats such as TIFF or PNG — or lossless
+JPEG 2000 when balancing archival image fidelity against file size and
+storage efficiency [[LoC](https://blogs.loc.gov/thesignal/2014/05/comparing-formats-for-still-image-digitizing-part-two/)].
 
 Create the dataset you *wish* you had received. The goal here is to improve machine and
 human readability, but *not* to do vigorous data filtering or add
@@ -230,7 +236,7 @@ chosen as a set of boundary coordinates.
 
 ## How, when and why do you document?
 
-As much as possible, always and to help you future self.
+As much as possible, always and to help your future self.
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -268,7 +274,7 @@ Which of the following places would be good places to share your data?
 
 - Personal/lab web-site: this is not the best place to store your data long-term. These websites are not hosted long term. You can have a link to the repo, though.
 - GitHub: in itself it is not proper for sharing your data as it can be modified. However, a snapshot of a Github repository can be stored in Zenodo and be issued a DOI.
-- General repo (i.e.: Zenodo, Data Dryad, etc.): good option to deposit data that does not fit in a specific repository. Best if the service is non-commerical, has long-termdata archival and issues DOIs, such as Zenodo.
+- General repo (i.e.: Zenodo, Data Dryad, etc.): good option to deposit data that does not fit in a specific repository. Best if the service is non-commercial, has long-term data archival and issues DOIs, such as Zenodo.
 - Community specific repo (i.e.: ArrayExpress, SRA, EGA, PRIDE, etc.): best option to share your data, if your research community has come up with a sustainable long-term repository.
 
 :::::::::::::::::::::::::
@@ -282,13 +288,15 @@ Note that there are two types of metadata: metadata about the dataset as a whole
 If the audience is humans, write the metadata (the README file) for humans.
 If the audience includes automatic metadata harvesters, fill out the formal metadata and write a good README file for the humans [[wickes2015](https://github.com/swcarpentry/good-enough-practices-in-scientific-computing/issues/3#issuecomment-157410442)].
 
+To make research outputs reliably findable and citable over time, repositories assign **Persistent Identifiers (PIDs)** — durable, globally unique labels that continue to resolve to a specific digital or physical research resource even if a website moves. Common PIDs include Digital Object Identifiers (DOIs) for datasets, software releases, and papers; [ORCID](https://orcid.org/) iDs for researchers; and Research Resource Identifiers (RRIDs, indexed through [SciCrunch](https://scicrunch.org/resources)) for reagents, organisms, software tools, and instruments. (Note that PIDs are a general concept and should not be confused with database-specific record numbers such as PubMed IDs, or PMIDs.)
+
 :::::::::::::::::::::::::::::::::::::::::  callout
 
 ## What is a DOI?
 
-- A digital object identifier is a persistent identifier or handle used to identify objects uniquely.
+- A Digital Object Identifier (DOI) is a widely used type of persistent identifier or handle used to identify research objects uniquely.
 - Data with a persistent DOI can be found even when your lab website dies.
-- doi-issuing repositories include: zenodo, figshare, dryad.
+- DOI-issuing repositories include Zenodo, Figshare, and Dryad.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -307,7 +315,7 @@ If the audience includes automatic metadata harvesters, fill out the formal meta
 
 Many universities and funders require researchers to complete a data management plan (DMP).
 A DMP is a document which outlines information about your research data and how it will be processed.
-Many funders provide basic templates for writing a DMP, along with guidelines on what information should be included but the main compoments of a DMP are:
+Many funders provide basic templates for writing a DMP, along with guidelines on what information should be included, and the main components of a DMP are:
 
 - Information about your data
 - Information about your metadata and data formats
@@ -337,7 +345,10 @@ It's best to speak to other members of your lab about any existing lab group or 
 If your lab group doesn't have a data management plan, it may be helpful to work on it together to identify any major considerations.
 Often research institutions provide support for DMPs, e.g. through library services or a data steward.
 
-More resources on data management plans are available at [DMP online](https://dmponline.dcc.ac.uk).
+More resources, templates, and exemplars for data management plans are available from:
+
+- [DMPonline](https://dmponline.dcc.ac.uk) (Digital Curation Centre)
+- [DMP Assistant](https://www.alliancecan.ca/en/services/research-data-management/dmp-assistant) ([dmp-pgd.ca](https://dmp-pgd.ca/)), developed by the Digital Research Alliance of Canada, along with its curated [DMP training resources and exemplars](https://www.alliancecan.ca/en/our-services/research-data-management/learning-resources/training-resources#example-dmps) (including discipline-specific exemplars and templates archived on Zenodo)
 
 ::::::::::::::::::::::::::::::::::::::  discussion
 
@@ -353,7 +364,7 @@ More resources on data management plans are available at [DMP online](https://dm
 Taken in order, the recommendations above will make it easier to keep track of your data and to work with it.
 Saving the raw data along with clear metadata, backed up, is your insurance policy.
 Creating analysis-friendly data, and recording all the steps used to process data, means that you and others can reproduce your analysis.
-Sharing your data via DOI-issuing repository allows others can access and cite it, which they will find easier if your data are analysis-friendly, clearly named, and well-documented.
+Sharing your data via a DOI-issuing repository allows others to access and cite it, which they will find easier if your data are analysis-friendly, clearly named, and well-documented.
 
 These recommendations include explicitly creating and retaining of intermediate data files at intermediate steps of the analysis, with increasing levels of cleanliness and task-specificity.
 Saving intermediate files makes it easy to re-run *parts* of a data analysis pipeline, which in turn makes it less onerous to revisit and improve specific data processing tasks.
@@ -379,7 +390,7 @@ This episode was adapted from and includes material from Wilson et al.
 - Raw data has to be backed up in more than one location
 - Create the data you wished you have received
 - Keeping track of your actions is a key part of data management
-- The Digital object identifiers (DOIs) is a unique identifier that permanently identifies data and makes it findable
+- A Digital Object Identifier (DOI) is a unique persistent identifier that permanently identifies data and makes it findable
 - Finding a repository tailored to your data is key to making it findable and accessible by the broader community
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
